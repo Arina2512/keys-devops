@@ -24,7 +24,7 @@ app.use((req, res, next) => {
 });
 
 app.get('/', (req, res) => {
-   res.type('text/plain').send('КлючСервис — DevOps Final Project');
+   res.type('text/plain').send('КлючСервис - проверка кэша');
 });
 
 app.get('/health', async (req, res) => {
@@ -108,3 +108,4 @@ app.use((err, req, res, _next) => {
 });
 
 module.exports = app;
+
