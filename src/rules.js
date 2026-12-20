@@ -1,4 +1,4 @@
-vip: 3,const LEVELS = {
+const LEVELS = {
   regular: 30,
   priority: 10,
   vip: 3,
