@@ -1,0 +1,41 @@
+---
+- name: Развернуть КлючСервис
+  hosts: local
+  become: yes
+  tasks:
+    - name: Создать директорию приложения
+      file:
+        path: /opt/keys
+        state: directory
+        mode: '0755'
+
+    - name: Скопировать файлы проекта
+      shell: |
+        cp -r /home/arina/keys-devops/. /opt/keys/
+        rm -rf /opt/keys/.git /opt/keys/node_modules
+      args:
+        executable: /bin/bash
+
+    - name: Установить зависимости
+      command: npm ci
+      args:
+        chdir: /opt/keys
+
+    - name: Собрать Docker образ
+      command: docker compose build app
+      args:
+        chdir: /opt/keys
+
+    - name: Запустить контейнеры
+      command: docker compose up -d
+      args:
+        chdir: /opt/keys
+
+    - name: Проверить, что приложение отвечает
+      uri:
+        url: http://localhost:3000/health
+        status_code: 200
+      register: health_check
+      retries: 5
+      delay: 10
+      until: health_check.status == 200
