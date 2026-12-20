@@ -1,29 +1,30 @@
 const { calcWaitMinutes, validate } = require('../../src/rules');
 
-describe('calcWaitMinutes - ожидание, мин', () => {
-  test('обычная → 30', () => {
+describe('calcWaitMinutes', () => {
+  test('regular -> 30', () => {
     expect(calcWaitMinutes('regular')).toBe(30);
   });
 
-  test('приоритетная → 10', () => {
+  test('priority -> 10', () => {
     expect(calcWaitMinutes('priority')).toBe(10);
   });
 
-  test('неизвестное значение - ошибка', () => {
+  test('unknown throws', () => {
     expect(() => calcWaitMinutes('abc')).toThrow();
+  });
+
+  test('vip -> 3', () => {
+    expect(calcWaitMinutes('vip')).toBe(3);
   });
 });
 
-describe('validate - проверка данных', () => {
-  test('правильная запись - ошибок нет', () => {
-    const body = { client: 'Омарова Хамис', item: 'домашний ключ', copies: 2, queue: 'regular' };
+describe('validate', () => {
+  test('valid body', () => {
+    const body = { client: 'Test', item: 'key', copies: 2, queue: 'regular' };
     expect(validate(body)).toEqual([]);
   });
 
-  test('пустая запись - 4 ошибки', () => {
+  test('empty body has 4 errors', () => {
     expect(validate({})).toHaveLength(4);
-  });
-  test('vip → 3', () => {
-    expect(calcWaitMinutes('vip')).toBe(3);
   });
 });

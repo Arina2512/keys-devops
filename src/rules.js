@@ -1,6 +1,7 @@
-const LEVELS = {
+vip: 3,const LEVELS = {
   regular: 30,
   priority: 10,
+  vip: 3,
 };
 
 function calcWaitMinutes(level) {
