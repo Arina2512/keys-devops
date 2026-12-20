@@ -23,4 +23,7 @@ describe('validate - проверка данных', () => {
   test('пустая запись - 4 ошибки', () => {
     expect(validate({})).toHaveLength(4);
   });
+  test('vip → 3', () => {
+    expect(calcWaitMinutes('vip')).toBe(3);
+  });
 });
